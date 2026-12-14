@@ -265,13 +265,13 @@ INCDIR += -I$(SDK_NRF5_SDK_ROOT_DIR)/modules/nrfx/mdk/
 #-------------------------------------------------------------------------------
 
 # Application project
-SRCSC += $(wildcard $(APP_ROOT_DIR)/*.c)
-SRCSC += $(wildcard $(APP_ROOT_DIR)/src/*.c)
+SRCSC += $(sort $(wildcard $(APP_ROOT_DIR)/*.c))
+SRCSC += $(sort $(wildcard $(APP_ROOT_DIR)/src/*.c))
 
-SRCSCXX += $(wildcard $(APP_ROOT_DIR)/*.cpp)
-SRCSCXX += $(wildcard $(APP_ROOT_DIR)/src/*.cpp)
+SRCSCXX += $(sort $(wildcard $(APP_ROOT_DIR)/*.cpp))
+SRCSCXX += $(sort $(wildcard $(APP_ROOT_DIR)/src/*.cpp))
 
-SRCSCXX += $(wildcard $(APP_ROOT_DIR)/src/version/FirmwareVersion.cpp)
+SRCSCXX += $(sort $(wildcard $(APP_ROOT_DIR)/src/version/FirmwareVersion.cpp))
 
 SRCSC += $(LIB_ROOT_DIR)/Ble_composite_dev/Ble_composite_dev.c
 SRCSC += $(LIB_ROOT_DIR)/Ble_composite_dev/ble_hid_service.c
@@ -318,10 +318,10 @@ SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/ble_link_ctx_manager/ble_link_c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/ble_services/ble_bas/ble_bas.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/ble_services/ble_dis/ble_dis.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/ble_services/ble_hids/ble_hids.c
-SRCSC += $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/common/*.c)
+SRCSC += $(sort $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/common/*.c))
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/nrf_ble_gatt/nrf_ble_gatt.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/nrf_ble_qwr/nrf_ble_qwr.c
-SRCSC += $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/peer_manager/*.c)
+SRCSC += $(sort $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/ble/peer_manager/*.c))
 
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/libraries/atomic/nrf_atomic.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/libraries/atomic_fifo/nrf_atfifo.c
@@ -371,7 +371,7 @@ SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/components/libraries/ringbuf/nrf_ringbuf.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/integration/nrfx/legacy/nrf_drv_uart.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/modules/nrfx/drivers/src/nrfx_uart.c
 SRCSC += $(SDK_NRF5_SDK_ROOT_DIR)/modules/nrfx/drivers/src/nrfx_uarte.c
-SRCSC += $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/libraries/log/src/*.c)
+SRCSC += $(sort $(wildcard $(SDK_NRF5_SDK_ROOT_DIR)/components/libraries/log/src/*.c))
 
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/device/dygma/keyboardManager/universalModules/bootloader_util.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/device/dygma/keyboardManager/universalModules/Hand.cpp
@@ -405,6 +405,7 @@ SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/plugin/MouseKeys/MouseWrapp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/plugin/OneShot.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/plugin/OverlayKeyDygma.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/plugin/Qukeys.cpp
+SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/plugin/Turbo.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope/Runtime.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope_internal/device.cpp
 SRCSCXX += $(KALEIDOSCOPE_ROOT_DIR)/src/kaleidoscope_internal/LEDModeManager.cpp

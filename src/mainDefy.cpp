@@ -75,6 +75,7 @@ extern "C"
 #include "Kaleidoscope-HostPowerManagement.h"
 
 #include "Kaleidoscope-OneShot.h"
+#include "Kaleidoscope-Turbo.h"
 #include "Kaleidoscope-Qukeys.h"
 #include "kaleidoscope/plugin/OverlayKeyDygma.h"
 #include "kaleidoscope/plugin/AutoshiftDygma.h"
@@ -92,6 +93,9 @@ extern "C"
 #include "LEDEffect-Rainbow-Defy.h"
 #include "LEDEffect-SolidColor-Defy.h"
 #include "LEDEffect-Stalker-Defy.h"
+#include "LEDEffect-DigitalRain-Defy.h"
+#include "LEDEffect-BreatheColor-Defy.h"
+#include "TurboIndicator.h"
 // #include "DefaultColormap.h"
 
 #include "Battery.h"
@@ -365,12 +369,18 @@ KALEIDOSCOPE_INIT_PLUGINS
       ranges are consumed before the Qukeys queue and the SuperKeys timeline see
       them. That keeps them out of both delay stages and of the timeline's
       double delivery.*/
+    /*Turbo consumes its own key, so it sits ahead of keyRoleManager like the two below*/
+    Turbo,
     CapsWordTrigger, Autoshift,
     keyRoleManager,
     LEDControl, FocusLEDCommand,
     LEDPaletteThemeDefy, ColormapEffectDefy,
     LEDRainbowWaveEffectDefy, LEDRainbowEffectDefy, stalkerDefy, solidRedDefy,
     solidGreenDefy, solidBlueDefy, solidWhiteDefy, solidBlackDefy, batteryStatus,ledBluetoothPairingDefy,
+    /*Rain (11) and breathe (12) go last: Battery.cpp and Ble_manager.cpp address modes 9 and 10 by number*/
+    LEDDigitalRainDefy, LEDBreatheColorDefy,
+    /*After the LED effects, so its mode-change hook runs once they have restored the palette*/
+    TurboIndicator,
     IdleLEDsDefy,PersistentIdleDefyLEDs, KeyboardFocus, DynamicMacros,
     /*SideFlash,*/ Focus, MouseKeys, OneShot, LayerFocus,
     HostPowerManagement,Battery,
@@ -423,6 +433,10 @@ void setup(void)
     Combos.reserveStorage();
     Autoshift.reserveStorage();
     CapsWordTrigger.reserveStorage();
+
+    Turbo.interval(10);
+    Turbo.sticky(true);
+    Turbo.flash(false); // flash paints with setCrgbAt, which never reaches the sides
 
     // Keep the HID begin after the Kaleidoscope setup.
     HID().begin();
