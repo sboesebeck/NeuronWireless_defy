@@ -96,6 +96,7 @@ extern "C"
 #include "LEDEffect-DigitalRain-Defy.h"
 #include "LEDEffect-BreatheColor-Defy.h"
 #include "TurboIndicator.h"
+#include "MacroRecorder.h"
 // #include "DefaultColormap.h"
 
 #include "Battery.h"
@@ -369,8 +370,8 @@ KALEIDOSCOPE_INIT_PLUGINS
       ranges are consumed before the Qukeys queue and the SuperKeys timeline see
       them. That keeps them out of both delay stages and of the timeline's
       double delivery.*/
-    /*Turbo consumes its own key, so it sits ahead of keyRoleManager like the two below*/
-    Turbo,
+    /*Turbo and MacroRecorder consume their own keys, so they sit ahead of keyRoleManager like the two below*/
+    Turbo, MacroRecorder,
     CapsWordTrigger, Autoshift,
     keyRoleManager,
     LEDControl, FocusLEDCommand,
@@ -386,6 +387,8 @@ KALEIDOSCOPE_INIT_PLUGINS
     HostPowerManagement,Battery,
     /*BLE*/
     RadioManager, _BleManager,
+    /*Looks at the keyboard report that was sent, so it goes behind everything that adds keys to it*/
+    MacroRecorderTap,
     /*CapsWord shift - must stay last, so every plugin that matches keys by their
       exact raw value sees the key before SHIFT_HELD is added to it*/
     CapsWordShift

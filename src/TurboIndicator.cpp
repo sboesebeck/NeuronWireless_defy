@@ -7,6 +7,7 @@
 
 #include "TurboIndicator.h"
 #include "Kaleidoscope-Turbo.h"
+#include "MacroRecorder.h"
 #include "Kaleidoscope-FocusSerial.h"
 #include "LED-Palette-Theme-Defy.h"
 #include "Communications.h"
@@ -40,8 +41,11 @@ void TurboIndicator::show(bool on) {
 }
 
 EventHandlerResult TurboIndicator::afterEachCycle() {
-  if (::Turbo.active() != shown_)
-    show(::Turbo.active());
+  // The same light also says "recording", but blinking: turbo is steady. That
+  // costs about three palette packets per second while a recording runs.
+  bool on = ::Turbo.active() || (MacroRecorder::recording() && Runtime.millisAtCycleStart() / 300 % 2 == 0);
+  if (on != shown_)
+    show(on);
   return EventHandlerResult::OK;
 }
 

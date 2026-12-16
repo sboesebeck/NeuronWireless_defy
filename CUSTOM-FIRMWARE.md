@@ -15,6 +15,7 @@ https://github.com/sboesebeck/Kaleidoscope-Dygma/tree/defy-turbo-rain-mouse
 | Turbo key | Custom keycode `0xD15B` (type `D15B` in Bazecor's custom keycode dialog) |
 | Turbo indicator | While turbo is on, one palette colour is swapped. Colour the turbo key with palette colour 15 of 16 in Bazecor. `turbo.palette <slot> <r> <g> <b>` (slot counted from 0, default `14 255 0 0`), `turbo.state` |
 | Mouse gears | `0x5081` = faster, `0x5082` = slower while held (type `5081` / `5082` in Bazecor). `mouse.boost <1-8>` (default 2), `mouse.slow <1-8>` (default 4) |
+| Macro recorder | `0xD464` starts and stops recording, `0xD465` plays it (or ends a running recording). One macro, RAM only, up to 160 steps. While recording, the turbo indicator colour blinks. `recorder.interval <ms>` (default 10), `recorder.state` |
 | Digital rain | `led.mode 11`. `rain.speed <ms per row>` (default 140), `rain.chance <n>` (default 14, higher = fewer drops) |
 | Breathe with a colour | `led.mode 12`. `breathe.color <hue 0-255> <saturation 0-255>` (0 red, 85 green, 170 blue) |
 | Link counters | `canvas.stats`: packets sent, packets refused, LEDs enabled, left link, right link, CONNECTED count, DISCONNECTED count |
@@ -37,6 +38,19 @@ Entry `1 + channel*5 + row`, three channels, five rows. The timing lives in
 ```sh
 c++ -std=c++17 -o /tmp/rain_check tools/rain_check.cpp && /tmp/rain_check
 ```
+
+## Macro recorder notes
+
+It records the changes of the keyboard HID report that was sent, not key events. Key
+events do not work for this: the superkeys timeline consumes ordinary key presses and
+re-injects them later, and modifiers attached to a key (`LSHIFT(Key_9)`) are only added
+inside `sendReport()`. Reading the sent report gets all of that for free. Mouse, media
+keys and layer changes are not recorded.
+
+Two things that follow for any plugin here: keys of your own must be handled ahead of
+`keyRoleManager` in the plugin list (see `Turbo` and `MacroRecorder` in `mainDefy.cpp`),
+and `0xD464` / `0xD465` are simply the first codes after `ranges::SAFE_START`, so they
+move if new ranges are added.
 
 ## The one rule I learned the hard way
 
@@ -75,4 +89,4 @@ https://github.com/Dygmalab/DefyCommunications/issues/52
 ## Not tested
 
 Bluetooth, longer runs over the radio link, battery drain of the rain, turbo together
-with superkeys.
+with superkeys, recording while turbo is on.
